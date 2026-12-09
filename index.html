@@ -3,11 +3,56 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Página</title>
+    <title>Página Fintech</title>
+    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <h1>Olá, mundo</h1>
-    <p>Página simples de HTML e CSS.</p>
+<body class="bg-slate-50 text-slate-800">
+    <!-- Layout mobile-first: classes sem prefixo valem para celular;
+         sm: (640px+), md: (768px+) e lg: (1024px+) ajustam para telas maiores -->
+    <header class="bg-white shadow-sm">
+        <div class="mx-auto flex max-w-5xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
+            <span class="text-xl font-bold text-emerald-700">FinTech</span>
+            <nav class="flex gap-4 text-sm font-medium">
+                <a href="#servicos" class="hover:text-emerald-700">Serviços</a>
+                <a href="#contato" class="hover:text-emerald-700">Contato</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="mx-auto max-w-5xl px-4 py-10 text-center sm:py-16">
+            <h1 class="mb-4 text-2xl font-bold sm:text-3xl md:text-4xl">Seu dinheiro com mais controle</h1>
+            <p class="mx-auto mb-8 max-w-xl text-sm text-slate-600 sm:text-base">
+                Organize suas finanças, acompanhe seus gastos e tome decisões melhores com uma plataforma simples.
+            </p>
+            <a href="#contato"
+               class="block w-full rounded-lg bg-emerald-600 px-6 py-3 text-center font-semibold text-white hover:bg-emerald-700 sm:inline-block sm:w-auto">
+                Começar agora
+            </a>
+        </section>
+
+        <section id="servicos" class="mx-auto max-w-5xl px-4 pb-10 sm:pb-16">
+            <h2 class="mb-6 text-xl font-bold sm:text-2xl">Serviços</h2>
+            <div class="grid gap-4 sm:grid-cols-2 sm:gap-6 md:grid-cols-3">
+                <article class="rounded-xl bg-white p-5 shadow-sm sm:p-6">
+                    <h3 class="mb-2 text-lg font-semibold">Conta digital</h3>
+                    <p class="text-sm text-slate-600">Conta sem complicação para receber e pagar.</p>
+                </article>
+                <article class="rounded-xl bg-white p-5 shadow-sm sm:p-6">
+                    <h3 class="mb-2 text-lg font-semibold">Pagamentos</h3>
+                    <p class="text-sm text-slate-600">Transferências e pagamentos em poucos cliques.</p>
+                </article>
+                <article class="rounded-xl bg-white p-5 shadow-sm sm:p-6">
+                    <h3 class="mb-2 text-lg font-semibold">Investimentos</h3>
+                    <p class="text-sm text-slate-600">Acompanhe seus investimentos em um só lugar.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contato" class="bg-white py-6 text-center text-xs text-slate-500 sm:text-sm">
+        <p>&copy; 2026 FinTech. Todos os direitos reservados.</p>
+    </footer>
 </body>
 </html>
