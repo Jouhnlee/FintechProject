@@ -36,11 +36,6 @@ select {
     font: inherit;
 }
 
-/* Basic layout */
-body {
-    padding: 1rem;
-}
-
 h1,
 h2,
 h3 {
@@ -54,4 +49,34 @@ p {
 
 a {
     color: inherit;
+}
+
+/* Menu do celular: o painel cresce de 0 até a altura dos links.
+   A classe .is-open é colocada e tirada pelo script.js */
+.mobile-menu {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+    /* visibility espera a animação terminar para esconder os links */
+    transition: grid-template-rows 0.3s ease, opacity 0.3s ease, visibility 0s linear 0.3s;
+}
+
+.mobile-menu.is-open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+    transition: grid-template-rows 0.3s ease, opacity 0.3s ease, visibility 0s;
+}
+
+.mobile-menu > div {
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* A partir de 640px (sm) os links ficam na barra e o painel some */
+@media (min-width: 640px) {
+    .mobile-menu {
+        display: none;
+    }
 }
