@@ -1,5 +1,82 @@
+/* Reset: remove the browser's default margins, paddings and sizes */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+}
+
 body {
     font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 20px;
+    line-height: 1.5;
+    color: #1a1a1a;
+    background-color: #ffffff;
+    min-height: 100vh;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+    font: inherit;
+}
+
+h1,
+h2,
+h3 {
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+}
+
+p {
+    margin-bottom: 1rem;
+}
+
+a {
+    color: inherit;
+}
+
+/* Menu do celular: o painel cresce de 0 até a altura dos links.
+   A classe .is-open é colocada e tirada pelo script.js */
+.mobile-menu {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+    /* visibility espera a animação terminar para esconder os links */
+    transition: grid-template-rows 0.3s ease, opacity 0.3s ease, visibility 0s linear 0.3s;
+}
+
+.mobile-menu.is-open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+    transition: grid-template-rows 0.3s ease, opacity 0.3s ease, visibility 0s;
+}
+
+.mobile-menu > div {
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* A partir de 640px (sm) os links ficam na barra e o painel some */
+@media (min-width: 640px) {
+    .mobile-menu {
+        display: none;
+    }
 }

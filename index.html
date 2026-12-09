@@ -3,11 +3,91 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Página</title>
+    <title>Fintech</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <h1>Olá, mundo</h1>
-    <p>Página simples de HTML e CSS.</p>
+<body class="bg-slate-50 text-slate-800">
+
+    <header class="relative z-10 bg-white shadow-sm">
+        <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
+            <span class="text-xl font-bold text-emerald-700">FinTech</span>
+
+            <nav class="hidden gap-4 text-sm font-medium sm:flex">
+                <a href="#saldo" class="hover:text-emerald-700">Saldo</a>
+                <a href="#servicos" class="hover:text-emerald-700">Serviços</a>
+                <a href="#contato" class="hover:text-emerald-700">Contato</a>
+            </nav>
+
+            <button id="menuToggle" type="button"
+                    aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu"
+                    class="rounded-md p-2 text-slate-700 hover:bg-slate-100 sm:hidden">
+                <svg id="menuIconOpen" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+                <svg id="menuIconClose" class="hidden h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+            </button>
+        </div>
+
+        <nav id="mobileMenu" class="mobile-menu absolute inset-x-0 top-full bg-white shadow-md">
+            <div>
+                <a href="#saldo" class="block border-t border-slate-100 px-4 py-3 font-medium hover:bg-slate-50 hover:text-emerald-700">Saldo</a>
+                <a href="#servicos" class="block border-t border-slate-100 px-4 py-3 font-medium hover:bg-slate-50 hover:text-emerald-700">Serviços</a>
+                <a href="#contato" class="block border-t border-slate-100 px-4 py-3 font-medium hover:bg-slate-50 hover:text-emerald-700">Contato</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="mx-auto max-w-5xl px-4 py-10 text-center sm:py-16">
+            <h1 class="mb-4 text-2xl font-bold sm:text-3xl md:text-4xl">Seu dinheiro com mais controle</h1>
+            <p class="mx-auto mb-8 max-w-xl text-sm text-slate-600 sm:text-base">
+            </p>
+            <a href="#contato"
+               class="block w-full rounded-lg bg-emerald-600 px-6 py-3 text-center font-semibold text-white hover:bg-emerald-700 sm:inline-block sm:w-auto">
+                Começar agora
+            </a>
+        </section>
+
+        <section id="saldo" class="mx-auto max-w-5xl px-4 pb-10 sm:pb-16">
+            <div class="flex flex-col gap-4 rounded-xl bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-6">
+                <div>
+                    <p class="text-sm text-slate-500">Saldo disponível (exemplo)</p>
+                    <p id="balance" class="text-2xl font-bold sm:text-3xl">••••••</p>
+                </div>
+                <button id="toggleBalance" type="button" aria-pressed="false"
+                        class="w-full rounded-lg border border-emerald-600 px-4 py-2 font-semibold text-emerald-700 hover:bg-emerald-50 sm:w-auto">
+                    Mostrar saldo
+                </button>
+            </div>
+        </section>
+
+        <section id="servicos" class="mx-auto max-w-5xl px-4 pb-10 sm:pb-16">
+            <h2 class="mb-6 text-xl font-bold sm:text-2xl">Serviços</h2>
+            <div class="grid gap-4 sm:grid-cols-2 sm:gap-6 md:grid-cols-3">
+                <article class="rounded-xl bg-white p-5 shadow-sm sm:p-6">
+                    <h3 class="mb-2 text-lg font-semibold">Conta digital</h3>
+                    <p class="text-sm text-slate-600">Conta sem complicação para receber e pagar.</p>
+                </article>
+                <article class="rounded-xl bg-white p-5 shadow-sm sm:p-6">
+                    <h3 class="mb-2 text-lg font-semibold">Pagamentos</h3>
+                    <p class="text-sm text-slate-600">Transferências e pagamentos em poucos cliques.</p>
+                </article>
+                <article class="rounded-xl bg-white p-5 shadow-sm sm:p-6">
+                    <h3 class="mb-2 text-lg font-semibold">Investimentos</h3>
+                    <p class="text-sm text-slate-600">Acompanhe seus investimentos em um só lugar.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contato" class="bg-white py-6 text-center text-xs text-slate-500 sm:text-sm">
+        <p>&copy; 2026 FinTech. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="script.js"></script>
 </body>
 </html>
