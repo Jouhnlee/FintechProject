@@ -1,0 +1,40 @@
+name: Validar página Fintech
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Verificar arquivos obrigatórios
+        run: |
+          for f in index.html style.css script.js README.md; do
+            if [ ! -f "$f" ]; then
+              echo "Arquivo obrigatório não encontrado: $f"
+              exit 1
+            fi
+          done
+          echo "Todos os arquivos obrigatórios estão presentes."
+
+      - name: Verificar ligações do index.html
+        run: |
+          grep -q 'href="style.css"' index.html || { echo "index.html não está ligado ao style.css"; exit 1; }
+          grep -q 'src="script.js"' index.html || { echo "index.html não está ligado ao script.js"; exit 1; }
+          grep -q 'cdn.tailwindcss.com' index.html || { echo "Tailwind CSS não encontrado no index.html"; exit 1; }
+          echo "Ligações encontradas."
+
+      - name: Verificar responsividade (viewport)
+        run: |
+          grep -q 'name="viewport"' index.html || { echo "Meta viewport ausente"; exit 1; }
+          echo "Meta viewport presente."
