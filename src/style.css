@@ -80,3 +80,16 @@ a {
         display: none;
     }
 }
+
+/* Botões: crescem devagar até 1.05x (5% maiores) ao passar o mouse.
+   O valor do scale é o tamanho final: 1 = normal, 1.05 = 5% maior, abaixo de 1 encolhe.
+   Só em aparelhos com mouse: no celular o toque deixaria o botão "preso" grande */
+.btn-grow {
+    transition: transform 0.5s ease;
+}
+
+@media (hover: hover) {
+    .btn-grow:hover {
+        transform: scale(1.05);
+    }
+}

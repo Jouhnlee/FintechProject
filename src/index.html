@@ -8,11 +8,12 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-slate-50 text-slate-800">
+<body class="flex min-h-screen flex-col bg-slate-50 text-slate-800">
 
     <header class="relative z-10 bg-white shadow-sm">
         <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
-            <span class="text-xl font-bold text-emerald-700">FinTech</span>
+            <a href="#top" aria-label="FinTech, voltar ao início"
+               class="rounded-md text-xl font-bold text-emerald-700 hover:text-emerald-800">FinTech</a>
 
             <nav class="hidden gap-4 text-sm font-medium sm:flex">
                 <a href="#saldo" class="hover:text-emerald-700">Saldo</a>
@@ -22,7 +23,7 @@
 
             <button id="menuToggle" type="button"
                     aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu"
-                    class="rounded-md p-2 text-slate-700 hover:bg-slate-100 sm:hidden">
+                    class="btn-grow rounded-md p-2 text-slate-700 hover:bg-slate-100 sm:hidden">
                 <svg id="menuIconOpen" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
                     <path d="M4 6h16M4 12h16M4 18h16" />
                 </svg>
@@ -41,13 +42,15 @@
         </nav>
     </header>
 
-    <main>
+    <!-- flex-1: o main ocupa o espaço que sobra e empurra o footer para o fim da tela.
+         overflow-x-clip: corta os botões ampliados no hover sem criar rolagem lateral -->
+    <main class="flex-1 overflow-x-clip">
         <section class="mx-auto max-w-5xl px-4 py-10 text-center sm:py-16">
             <h1 class="mb-4 text-2xl font-bold sm:text-3xl md:text-4xl">Seu dinheiro com mais controle</h1>
             <p class="mx-auto mb-8 max-w-xl text-sm text-slate-600 sm:text-base">
             </p>
             <a href="#contato"
-               class="block w-full rounded-lg bg-emerald-600 px-6 py-3 text-center font-semibold text-white hover:bg-emerald-700 sm:inline-block sm:w-auto">
+               class="btn-grow block w-full rounded-lg bg-emerald-600 px-6 py-3 text-center font-semibold text-white hover:bg-emerald-700 sm:inline-block sm:w-auto">
                 Começar agora
             </a>
         </section>
@@ -59,7 +62,7 @@
                     <p id="balance" class="text-2xl font-bold sm:text-3xl">••••••</p>
                 </div>
                 <button id="toggleBalance" type="button" aria-pressed="false"
-                        class="w-full rounded-lg border border-emerald-600 px-4 py-2 font-semibold text-emerald-700 hover:bg-emerald-50 sm:w-auto">
+                        class="btn-grow w-full rounded-lg border border-emerald-600 px-4 py-2 font-semibold text-emerald-700 hover:bg-emerald-50 sm:w-auto">
                     Mostrar saldo
                 </button>
             </div>
