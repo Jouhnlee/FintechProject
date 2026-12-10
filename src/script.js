@@ -16,8 +16,7 @@ menuToggle.addEventListener('click', () => {
     setMenuOpen(!mobileMenu.classList.contains('is-open'));
 });
 
-// Fecha ao escolher um link, ao tocar fora do menu ou ao apertar Esc
-mobileMenu.addEventListener('click', (event) => {
+document.querySelector('header').addEventListener('click', (event) => {
     if (event.target.closest('a')) setMenuOpen(false);
 });
 
@@ -27,4 +26,16 @@ document.addEventListener('click', (event) => {
 
 document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') setMenuOpen(false);
+});
+
+const balance = document.getElementById('balance');
+const toggleBalance = document.getElementById('toggleBalance');
+const EXAMPLE_BALANCE = 'R$ 2.450,75';
+const HIDDEN_BALANCE = '••••••';
+
+toggleBalance.addEventListener('click', () => {
+    const show = toggleBalance.getAttribute('aria-pressed') !== 'true';
+    balance.textContent = show ? EXAMPLE_BALANCE : HIDDEN_BALANCE;
+    toggleBalance.textContent = show ? 'Ocultar saldo' : 'Mostrar saldo';
+    toggleBalance.setAttribute('aria-pressed', String(show));
 });
