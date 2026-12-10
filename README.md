@@ -12,6 +12,8 @@ FintechProject/
 │   ├── style.css              # Reset, estilos próprios e animação do menu
 │   ├── script.js              # Menu do celular e mostrar/ocultar saldo
 │   └── favicon.svg            # Ícone da aba do navegador
+├── vercel.json                # Configuração da publicação na Vercel
+├── .gitignore                 # Arquivos que não vão para o Git
 └── README.md                  # Este arquivo
 ```
 
@@ -22,7 +24,8 @@ Os quatro arquivos de `src/` precisam ficar juntos na mesma pasta: o `index.html
 - Um navegador moderno (Chrome, Edge, Firefox ou Safari).
 - Conexão com a internet, porque o Tailwind é carregado pela CDN (`https://cdn.tailwindcss.com`). Sem internet, a página abre sem cores nem layout.
 - Python 3, só se for usar o servidor local (opção 2 abaixo). No macOS, se o `python3` ainda não estiver instalado, o próprio terminal oferece a instalação na primeira vez que você rodar o comando. No Windows, instale pelo [python.org](https://www.python.org/downloads/).
-- Não é preciso instalar Node.js, dependências ou banco de dados.
+- Node.js, só se for publicar na Vercel pela linha de comando (opção B de "Publicar na Vercel").
+- Não é preciso instalar dependências nem banco de dados.
 
 ## Como rodar
 
@@ -83,6 +86,46 @@ Reduzir a largura da janela também funciona, mas, quando a janela fica muito es
 | As mudanças não aparecem | O navegador está usando a cópia antiga (cache) | Recarregue com `Cmd+Shift+R` (macOS) ou `Ctrl+Shift+R` (Windows e Linux) |
 | O menu ou o botão de saldo não respondem | O `script.js` não carregou ou tem um erro | Abra o console (`Cmd+Option+J` no macOS, `Ctrl+Shift+J` no Windows e Linux), veja a mensagem em vermelho e confira se o `script.js` está em `src/` |
 | O terminal mostra `Address already in use` | A porta 8000 já está sendo usada por outro programa | Use outra porta: `python3 -m http.server 8080 --directory src` e abra http://localhost:8080 |
+
+## Publicar na Vercel
+
+O `vercel.json`, na raiz do projeto, já diz à Vercel tudo o que ela precisa: o projeto não usa framework, não tem etapa de build e o site publicado é o conteúdo da pasta `src/`. Por isso, nas configurações do projeto na Vercel, o **Framework Preset** fica como **Other** e o **Root Directory** fica na raiz do repositório.
+
+Antes de publicar, o `vercel.json` precisa estar commitado e na branch `master` do GitHub.
+
+### Opção A: pelo GitHub (recomendado)
+
+Com esta opção, cada push vira um deploy automático.
+
+1. Entre em [vercel.com](https://vercel.com) e clique em **New Project**, no canto superior direito do painel.
+2. Escolha o repositório `FintechProject`. Se ele não aparecer, autorize a Vercel a acessar o repositório no GitHub.
+3. Confira se o **Framework Preset** está como **Other** e clique em **Deploy**.
+4. No fim, a Vercel mostra o endereço do site, terminado em `.vercel.app`.
+
+Quais branches viram o quê:
+
+- **`master` é a branch de produção.** Cada push ou merge nela atualiza o site principal. A Vercel usa `main` quando ela existe; como este repositório não tem `main`, ela usa `master`.
+- **As outras branches geram prévias.** Cada push em outra branch (como `develop`) e cada pull request geram uma prévia (Preview) com endereço próprio, sem mexer no site principal.
+- **Para trocar a branch de produção**, vá na Vercel em **Settings → Environments → Production → Branch Tracking**.
+
+### Opção B: pela linha de comando
+
+Precisa do Node.js instalado (o `npx` vem junto). Na pasta raiz do projeto, rode:
+
+```bash
+npx vercel login     # entra na sua conta da Vercel (abre o navegador)
+npx vercel           # liga a pasta a um projeto da Vercel e publica
+npx vercel --prod    # publica no endereço principal
+```
+
+Na primeira vez, o `npx vercel` pergunta o time, se é para criar um projeto novo e o nome dele. Em **Customize settings?**, responda **N**, porque o `vercel.json` já cuida disso. O primeiro deploy de um projeto novo já vai para produção. Depois dele, `npx vercel` gera uma prévia e `npx vercel --prod` atualiza o site principal.
+
+O comando cria uma pasta `.vercel/` com o vínculo entre a pasta e o projeto na Vercel. Ela já está no `.gitignore` e não deve ir para o GitHub.
+
+### Depois de publicar
+
+- Abra o endereço do site e faça a mesma conferência de "Como conferir se tudo está funcionando".
+- No console do navegador aparece um aviso do Tailwind: `cdn.tailwindcss.com should not be used in production`. O site funciona normalmente. O aviso lembra que, para um site de verdade, o ideal é gerar o CSS com o Tailwind CLI (veja "Sobre o projeto").
 
 ## Comportamento em JavaScript
 
